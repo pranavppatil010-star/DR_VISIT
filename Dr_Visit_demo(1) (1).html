@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr_Visit — गाय भरवणी व डॉक्टर भेट नोंद</title>
+<style>
+:root{--g:#176b43;--bg:#f3f7f4;--ink:#183327;--muted:#66776d;--line:#e0e9e2;--gold:#f2b92d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
+.app{max-width:520px;margin:auto;min-height:100vh;background:white;padding-bottom:74px}
+header{background:linear-gradient(135deg,#105a38,#23945b);color:white;padding:20px 16px;border-radius:0 0 22px 22px}
+.brand{font-size:25px;font-weight:850}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+main{padding:14px}.hero{background:#eaf6ee;padding:15px;border-radius:16px;margin-bottom:14px}.hero strong{font-size:17px}.hero p{margin:5px 0 0;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#f5f8f5;border:1px solid var(--line);padding:11px 8px;border-radius:13px;text-align:center}.stat b{display:block;font-size:20px;color:var(--g)}.stat span{font-size:11px;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:#fff}.card h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field.full{grid-column:1/-1}label{font-size:12px;color:#52645a;font-weight:700}input,textarea,select{width:100%;border:1px solid #d7e2d9;border-radius:10px;padding:11px;font:inherit;font-size:14px;background:white;color:var(--ink)}button{border:0;border-radius:11px;padding:11px 13px;background:var(--g);color:white;font-weight:750;font:inherit;font-size:14px;cursor:pointer}.secondary{background:#edf5ef;color:var(--g)}.gold{background:var(--gold);color:#493700}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.entry{border:1px solid var(--line);padding:12px;border-radius:13px;margin:9px 0}.entry h3{font-size:15px;margin:0 0 5px}.entry p{font-size:12px;color:var(--muted);margin:4px 0}.money{font-weight:800;color:#9b5a00}.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#fff3d1;color:#815600;font-size:11px;font-weight:700}.empty{font-size:13px;color:var(--muted);text-align:center;padding:18px}.note{font-size:11px;color:var(--muted);line-height:1.5}.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;background:white;border-top:1px solid var(--line);justify-content:space-around;padding:9px 3px;z-index:4}.tabs button{background:white;color:var(--muted);font-size:11px;padding:5px}.tabs b{display:block;font-size:19px}.hidden{display:none}.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#183327;color:white;padding:10px 14px;border-radius:10px;display:none;font-size:13px;z-index:8;max-width:90%}
+</style></head>
+<body><div class="app">
+<header><div class="brand">🐄 Dr_Visit</div><p>गाई भरवणी • डॉक्टर भेट • शेतकरी आठवण • बाकी रक्कम</p></header>
+<main>
+<div class="hero"><strong>डॉक्टरांची नोंद, शेतकऱ्याची आठवण!</strong><p>गाई भरवलेली तारीख, पुढील तपासणी आणि फीचा हिशोब एकाच ठिकाणी.</p></div>
+<div class="stats"><div class="stat"><b id="total">0</b><span>एकूण नोंदी</span></div><div class="stat"><b id="pending">₹0</b><span>बाकी रक्कम</span></div><div class="stat"><b id="due">0</b><span>आठवणी आज</span></div></div>
+<section id="add">
+<div class="card"><h2>➕ नवीन गाय भरवणी / भेट नोंद</h2>
+<form id="visitForm"><div class="grid">
+<div class="field"><label>शेतकऱ्याचे नाव *</label><input id="farmer" required placeholder="उदा. रमेश पाटील"></div>
+<div class="field"><label>मोबाईल नंबर *</label><input id="phone" required inputmode="numeric" maxlength="10" placeholder="10 अंकी नंबर"></div>
+<div class="field"><label>गाव</label><input id="village" placeholder="गावाचे नाव"></div>
+<div class="field"><label>गाईचे नाव / नंबर</label><input id="cow" placeholder="उदा. गाय 1"></div>
+<div class="field"><label>गाय भरवलेली तारीख *</label><input id="aiDate" type="date" required></div>
+<div class="field"><label>पुढील तपासणी तारीख</label><input id="checkDate" type="date"></div>
+<div class="field"><label>डॉक्टरांची एकूण फी (₹)</label><input id="fee" type="number" min="0" value="0"></div>
+<div class="field"><label>जमा रक्कम (₹)</label><input id="paid" type="number" min="0" value="0"></div>
+<div class="field full"><label>नोंद / माहिती</label><textarea id="notes" rows="2" placeholder="अतिरिक्त माहिती (ऐच्छिक)"></textarea></div>
+</div><div class="actions"><button type="submit">नोंद सेव्ह करा</button><button type="button" class="secondary" id="reset">पुसून टाका</button></div></form>
+<p class="note">टीप: पुढील तपासणीची तारीख डॉक्टरांनी ठरवून भरावी. तारीख रिकामी ठेवल्यास ॲप स्वतः वैद्यकीय तारीख ठरवत नाही.</p></div></section>
+<section id="records"><div class="card"><h2>📋 नोंदी व बाकी रक्कम</h2><input id="filter" placeholder="शेतकरी / गाव / गाय शोधा"><div id="list" class="empty">अजून नोंद नाही.</div></div></section>
+<section id="reminders"><div class="card"><h2>🔔 आठवणी</h2><p class="note">आज किंवा पुढील 7 दिवसांत तपासणी असलेल्या नोंदी येथे दिसतील.</p><div id="reminderList" class="empty">सध्या आठवण नाही.</div><button class="secondary" id="notify">मोबाईल नोटिफिकेशन सुरू करा</button><p class="note">ब्राउझर बंद असताना आपोआप SMS/WhatsApp पाठवण्यासाठी पुढे Firebase Cloud Functions व अधिकृत SMS/WhatsApp सेवा जोडावी लागेल.</p></div></section>
+</main>
+<nav class="tabs"><button onclick="go('add')"><b>➕</b>नवीन नोंद</button><button onclick="go('records')"><b>📋</b>नोंदी</button><button onclick="go('reminders')"><b>🔔</b>आठवणी</button></nav>
+</div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);let visits=JSON.parse(localStorage.getItem('dr_visit_records')||'[]');
+const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+$('aiDate').value=today();
+function save(){localStorage.setItem('dr_visit_records',JSON.stringify(visits));render()}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function msg(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+function dateText(s){if(!s)return '—';return new Date(s+'T00:00:00').toLocaleDateString('en-IN')}
+$('visitForm').addEventListener('submit',e=>{e.preventDefault();let phone=$('phone').value.replace(/\D/g,'');if(phone.length!==10){msg('मोबाईल नंबर 10 अंकी भरा.');return}
+let fee=Number($('fee').value||0),paid=Number($('paid').value||0);if(paid>fee){msg('जमा रक्कम फीपेक्षा जास्त आहे.');return}
+visits.unshift({id:Date.now(),farmer:$('farmer').value.trim(),phone,village:$('village').value.trim(),cow:$('cow').value.trim(),aiDate:$('aiDate').value,checkDate:$('checkDate').value,fee,paid,notes:$('notes').value.trim()});save();$('visitForm').reset();$('aiDate').value=today();$('fee').value=0;$('paid').value=0;msg('नोंद सेव्ह झाली.');go('records')});
+$('reset').onclick=()=>$('visitForm').reset();
+$('filter').addEventListener('input',render);
+function render(){let q=$('filter').value?.toLowerCase()||'';let filtered=visits.filter(v=>(v.farmer+' '+v.village+' '+v.cow).toLowerCase().includes(q));$('total').textContent=visits.length;$('pending').textContent=money(visits.reduce((s,v)=>s+Math.max(0,v.fee-v.paid),0));let now=today(),next=new Date();next.setDate(next.getDate()+7);let end=new Date(next.getTime()-next.getTimezoneOffset()*60000).toISOString().slice(0,10);let due=visits.filter(v=>v.checkDate&&v.checkDate>=now&&v.checkDate<=end).length;$('due').textContent=due;
+$('list').className=filtered.length?'':'empty';$('list').innerHTML=filtered.length?filtered.map(v=>`<div class="entry"><h3>${esc(v.farmer)} — ${esc(v.cow||'गाय')}</h3><p>📍 ${esc(v.village||'गाव दिलेले नाही')} • 📞 ${esc(v.phone)}</p><p>भरवलेली तारीख: <b>${dateText(v.aiDate)}</b></p><p>तपासणी: <b>${dateText(v.checkDate)}</b></p><p>फी ${money(v.fee)} • जमा ${money(v.paid)} • <span class="money">बाकी ${money(Math.max(0,v.fee-v.paid))}</span></p><div class="actions"><button class="secondary" onclick="shareMsg(${v.id})">WhatsApp मेसेज</button><button class="secondary" onclick="addPayment(${v.id})">रक्कम जमा</button><button class="secondary" onclick="removeVisit(${v.id})">हटवा</button></div></div>`).join(''):'<div class="empty">नोंदी सापडल्या नाहीत.</div>';
+let dueItems=visits.filter(v=>v.checkDate&&v.checkDate<=end);$('reminderList').className=dueItems.length?'':'empty';$('reminderList').innerHTML=dueItems.length?dueItems.map(v=>`<div class="entry"><h3>${esc(v.farmer)} — ${esc(v.cow||'गाय')}</h3><p>तपासणी तारीख: <b>${dateText(v.checkDate)}</b></p><p>${v.checkDate<now?'तपासणीची तारीख निघून गेली आहे.':v.checkDate===now?'आज तपासणीची आठवण.':'लवकरच तपासणीची आठवण.'}</p><button class="secondary" onclick="shareMsg(${v.id})">शेतकऱ्याला मेसेज</button></div>`).join(''):'<div class="empty">पुढील 7 दिवसांत तपासणी नाही.</div>'}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.shareMsg=id=>{let v=visits.find(x=>x.id===id);let text=`नमस्कार ${v.farmer}, आपल्या ${v.cow||'गाई'}ला ${dateText(v.aiDate)} रोजी भरवण्यात आले. गाभण तपासणीची तारीख: ${dateText(v.checkDate)}. डॉक्टरांची फी: ${money(v.fee)}, जमा: ${money(v.paid)}, बाकी: ${money(Math.max(0,v.fee-v.paid))}. — Dr_Visit`;window.open('https://wa.me/91'+v.phone+'?text='+encodeURIComponent(text),'_blank')}
+window.addPayment=id=>{let v=visits.find(x=>x.id===id);let n=prompt('आता किती रुपये जमा झाले?', '0');if(n===null)return;n=Number(n);if(!Number.isFinite(n)||n<0){msg('योग्य रक्कम भरा.');return}v.paid+=n;save();msg('जमा रक्कम अपडेट झाली.')}
+window.removeVisit=id=>{if(confirm('ही नोंद हटवायची आहे का?')){visits=visits.filter(v=>v.id!==id);save()}}
+$('notify').onclick=async()=>{if(!('Notification'in window)){msg('या ब्राउझरमध्ये नोटिफिकेशन उपलब्ध नाही.');return}let p=await Notification.requestPermission();msg(p==='granted'?'नोटिफिकेशन परवानगी मिळाली.':'नोटिफिकेशन परवानगी मिळाली नाही.')};
+render();
+</script></body></html>
